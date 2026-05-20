@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crazy Windows</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+}
+
+.window {
+    position: absolute;
+    width: 140px;
+    height: 100px;
+    background: white;
+    border: 3px solid black;
+    border-radius: 8px;
+    box-shadow: 0 0 10px black;
+    overflow: hidden;
+}
+
+.titlebar {
+    background: #0078ff;
+    color: white;
+    padding: 5px;
+    font-family: Arial;
+    font-size: 14px;
+}
+
+.content {
+    padding: 10px;
+    font-family: Arial;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const windows = [];
+
+function createWindow() {
+    const win = document.createElement("div");
+    win.className = "window";
+
+    win.innerHTML = `
+        <div class="titlebar">Window</div>
+        <div class="content">Moving fast!</div>
+    `;
+
+    document.body.appendChild(win);
+
+    const obj = {
+        el: win,
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 20,
+        vy: (Math.random() - 0.5) * 20
+    };
+
+    windows.push(obj);
+}
+
+for (let i = 0; i < 40; i++) {
+    createWindow();
+}
+
+function update() {
+    for (const w of windows) {
+
+        w.x += w.vx;
+        w.y += w.vy;
+
+        if (w.x < 0 || w.x > window.innerWidth - 140) {
+            w.vx *= -1;
+        }
+
+        if (w.y < 0 || w.y > window.innerHeight - 100) {
+            w.vy *= -1;
+        }
+
+        w.el.style.left = w.x + "px";
+        w.el.style.top = w.y + "px";
+    }
+
+    requestAnimationFrame(update);
+}
+
+update();
+</script>
+
+</body>
+</html>
